@@ -1,0 +1,296 @@
+Code:-
+
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<title>JSP Page</title>
+
+</head>
+
+<body>
+
+<h1>Use of Intrinsic Objects in JSP</h1>
+
+<h2>Reguest Obiect</h2>
+
+Query String: <%= request.getQueryString() %><br>
+
+Context Path: <%= request.getContextPath() %><br>
+
+Remote Host: <%= request.getRemoteHost() %><br>
+
+<h2>Response Object</h2>
+
+Character Encoding Type: <%= response.getCharacterEncoding() %><br>
+
+Content Type: <%= response.getContentType() %><br>
+
+Locale: <%= response.getLocale() %><br>
+
+<h2>Session Object</h2>
+
+ID: <%= session.getld() %><br>
+
+Creation Time: <%= new java.util.Date(session.getCreationTime()) %><br> Last Access Time: <%= new java.util.Date(session.getLastAccessedTime()) %><br>
+
+<h2>Developer Info</h2>
+
+Name:pratik T023<br>
+
+</body>
+
+</html>
+
+Output:-
+
+Use of Intrinsic Objects in JSP
+
+Request Object
+
+Query String: <%= request.getQueryString() %>
+
+Context Path: <%= request.getContextPath() %> Remote Host: <%= request. request.getRemoteHost() %>
+
+Response Object
+
+Character Encoding Type: <%= response.getCharacterEncoding() %> Content Type: <%= response.getContentType() %> Locale: <%= response.getLocale() %>
+
+Session Object
+
+ID: <% session.getId()%>
+
+Creation Time: <%= new java.util.Date(session.getCreationTime()) %> Last Access Time: <%= new java.util.Date(session.getLastAccessedTime()) %>
+
+Developer Info
+
+Name:Pratik T022
+
+
+
+2nd code 
+
+
+
+Code:
+
+<IDOCTYPE html
+
+<head>
+
+attps-equiv="Conten
+
+<h1>Registration
+
+<form ad
+
+<table style
+
+" method="post">
+
+tent="text/html;charset=UTF-8">
+
+<td><input type="text" name="fullname"/></td>
+
+"name="age"/></td>
+
+pe="text" name="email" size="20"/></td>
+
+type="radio" ender
+
+bies</td
+
+"Dancing"/>Dancing value="Singing"/>Singing Drawing"/>Drawing
+
+elanguage="java" contentType="text/html" pageEncoding="UTF-8" %>
+
+GEX="^[\\w-\\+]+(\\.[|\w]+)*@[\\w-}+(\\.[|\w}+)*(\\.[a-z]{2,})$";
+
+String name=request.getParameter("fullname"):
+
+equest.getParameter("age");
+
+Parameter"email")
+
+isEmpty()
+
+| age.isEmpty() || email == null ||
+
+or=red>Please fill a s</font><br>"):
+
+lisEmpty() || gende
+
+null || gender.isEmpty()) {
+
+out.printin("<font color=red>Correct You ddress</font><br>");
+
+agelnNumbers=Integer.parselnt(age.
+
+catch(NumberFormatException out.printin("<font color=red>Age s</font><br>"):
+
+if (agelnNumbers < 18 || agelnNumbers > 60) ( out.printin("<font color=red>Age must be between 18 and 60</font><br>");
+
+>:<%=name Age<b>:<%=age% EMail<b>:<%=email%></b der%></b><br>
+
+if(hb!=null && hb.length!=0){ for(int i=0;i<hb.length;i++){
+
+out.printin(hblil):
+out.println(hb[i]);
+
+%>
+
+Web.xml
+
+Code:-
+
+<?xml version="1.0" encoding="UTF-8"?> <web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+
+xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee
+
+http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd"
+
+version="3.1">
+
+<welcome-file-list>
+
+<welcome-file>index.jsp</welcome-file>
+
+</welcome-file-list>
+
+</web-app>
+
+Output:-
+
+
+
+3rd code
+
+
+3.C) Create a registration and login JSP application to register and authenticate the user
+based on username and password using JDBC
+Code:Check.jsp :-
+&lt;%@ page import=&quot;java.sql.*&quot; %&gt;
+&lt;%@ include file=&quot;db.jsp&quot; %&gt;
+&lt;%
+try {
+out.println(&quot;db.jsp included&lt;br&gt;&quot;);
+if(con == null){
+out.println(&quot;Connection is NULL&quot;);
+ps.setString(1, username);
+ps.setString(2, password);
+int i = ps.executeUpdate();
+if(i &gt; 0){
+out.println(&quot;&lt;h2&gt;Registration Successful&lt;/h2&gt;&quot;);
+}else{
+out.println(&quot;&lt;h2&gt;Registration Failed&lt;/h2&gt;&quot;);
+}
+ps.close();
+con.close();
+}
+catch(Exception e){
+e.printStackTrace(new java.io.PrintWriter(out));
+}
+%&gt;
+Db.jsp :-
+&lt;%@ page import=&quot;java.sql.*&quot; %&gt;
+&lt;%
+Connection con = null;
+try
+{
+Class.forName(&quot;com.mysql.jdbc.Driver&quot;);
+con = DriverManager.getConnection(
+&quot;jdbc:mysql://localhost:3306/userdb&quot;,
+&quot;root&quot;,
+&quot;root&quot;); // Change password if yours is different
+out.println(&quot;Database Connected&lt;br&gt;&quot;);
+}
+catch(Exception e)
+{
+out.println(&quot;&lt;h3&gt;Database Error&lt;/h3&gt;&quot;);
+e.printStackTrace(new java.io.PrintWriter(out));
+}
+%&gt;
+Login.jsp :-
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Login&lt;/title&gt;
+&lt;/head&gt;
+&lt;input type=&quot;text&quot; name=&quot;username&quot; required&gt;
+&lt;br&gt;&lt;br&gt;
+Password :
+&lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;input type=&quot;submit&quot; value=&quot;Login&quot;&gt;
+&lt;/form&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+Register.jsp :-
+&lt;%@ page import=&quot;java.sql.*&quot; %&gt;
+&lt;%@ include file=&quot;db.jsp&quot; %&gt;
+&lt;%
+try {
+out.println(&quot;db.jsp included&lt;br&gt;&quot;);
+if(con == null){
+out.println(&quot;Connection is NULL&quot;);
+return;
+}
+out.println(&quot;Connection OK&lt;br&gt;&quot;);
+String username = request.getParameter(&quot;username&quot;);
+String password = request.getParameter(&quot;password&quot;);
+out.println(&quot;Username : &quot; + username + &quot;&lt;br&gt;&quot;);
+out.println(&quot;Password : &quot; + password + &quot;&lt;br&gt;&quot;);
+PreparedStatement ps = con.prepareStatement(
+&quot;INSERT INTO users(username,password) VALUES(?,?)&quot;);
+ps.setString(1, username);
+ps.setString(2, password);
+int i = ps.executeUpdate();
+if(i &gt; 0){
+out.println(&quot;&lt;h2&gt;Registration Successful&lt;/h2&gt;&quot;);
+}else{
+out.println(&quot;&lt;h2&gt;Registration Failed&lt;/h2&gt;&quot;);
+}
+ps.close();
+con.close();
+}
+catch(Exception e){
+e.printStackTrace(new java.io.PrintWriter(out));
+}
+%&gt;
+Registration.jsp :-
+&lt;html&gt;
+&lt;head&gt;
+&lt;body&gt;
+&lt;h2&gt;User Login&lt;/h2&gt;
+&lt;form action=&quot;check.jsp&quot; method=&quot;post&quot;
+Username :
+return;
+}
+out.println(&quot;Connection OK&lt;br&gt;&quot;);
+String username = request.getParameter(&quot;username&quot;);
+String password = request.getParameter(&quot;password&quot;);
+out.println(&quot;Username : &quot; + username + &quot;&lt;br&gt;&quot;);
+out.println(&quot;Password : &quot; + password + &quot;&lt;br&gt;&quot;);
+PreparedStatement ps = con.prepareStatement(
+&quot;INSERT INTO users(username,password) VALUES(?,?)&quot;);
+&lt;title&gt;Registration&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h2&gt;User Registration&lt;/h2&gt;
+&lt;form action=&quot;register.jsp&quot; method=&quot;post&quot;&gt;
+Username :
+&lt;input type=&quot;text&quot; name=&quot;username&quot; required&gt;
+&lt;br&gt;&lt;br&gt;
+Password :
+&lt;input type=&quot;password&quot; name=&quot;password&quot; required&gt;
+&lt;br&gt;&lt;br&gt;
+&lt;input type=&quot;submit&quot; value=&quot;Register&quot;&gt;
+&lt;/form&gt;
+&lt;br&gt;
+&lt;a href=&quot;login.jsp&quot;&gt;Login Here&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+SQL CODE :-
+Output:
+
